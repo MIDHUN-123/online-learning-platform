@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course</title>
+    <link rel="stylesheet" href="../styles.css">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-dash-body"> 
+    <div class="admin-top-label">Add course</div>
+    
+    <div class="add-course-wrapper">
+        <div class="add-course-card">
+            <h2>Add Courses</h2>
+            <form class="add-course-form" action="/admin/add-course" method="post">
+                <input type="text" name="title" placeholder="Course Title" class="add-course-input">
+                <textarea placeholder="Course Description" name="description" class="add-course-textarea" rows="5"></textarea>
+                <input type="text" name="price" placeholder="Course Price" class="add-course-input">
+                
+                <!-- Additional field for Video as requested -->
+                <input type="text" name="video" placeholder="Video URL" class="add-course-input">
+                <input type="text" name="image" placeholder="Image URL" class="add-course-input">
+                <button type="submit" class="btn-done">Done</button>
+                <a href="/admin/dashboard" class="link-dashboard">&#8592; Dashboard</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

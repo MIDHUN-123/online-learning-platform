@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cart</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f5f7fb;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.cart{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.cart-items{
+    flex:2;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+}
+
+.item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #ddd;
+    padding:15px 0;
+}
+
+.item img{
+    width:100px;
+    height:70px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.item-details{
+    flex:1;
+    margin-left:15px;
+}
+
+.item-details h3{
+    margin:0;
+}
+
+.price{
+    color:#00897b;
+    font-weight:bold;
+}
+
+.remove{
+    background:red;
+    color:white;
+    padding:8px 12px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.summary{
+    flex:1;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+}
+
+.checkout{
+    width:100%;
+    padding:12px;
+    background:#00897b;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.empty-cart{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+}
+.checkout-btn{
+    display:inline-block;
+    width:300px;
+    padding:14px 25px;
+    background:#037777;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    text-align:center;
+}
+.quantity-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.qty-btn{
+    width:35px;
+    height:35px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    background:#4f46e5;
+    color:white;
+    border-radius:50%;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.qty{
+    min-width:30px;
+    text-align:center;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<%
+const hasBook = cart && cart.some(
+item => item.itemType &&
+item.itemType.toLowerCase() === "book"
+);
+%>
+
+<div class="container">
+
+<h1>🛒 My Cart</h1>
+
+<% if(!cart || cart.length===0){ %>
+
+<div class="empty-cart">
+
+<h2>Cart is Empty</h2>
+
+<p>Add products to cart</p>
+
+<a href="/dashboard">
+Go to dashboard
+</a>
+
+</div>
+
+<% }else{ %>
+
+<div class="cart">
+
+<div class="cart-items">
+
+<% cart.forEach(function(item){ %>
+
+<div class="item">
+
+<img
+src="<%= item.itemId.image %>"
+alt="image"
+>
+
+<div class="item-details">
+
+<h3>
+<%= item.itemId.title %>
+</h3>
+
+<%
+let finalPrice = item.itemId.price;
+
+if(item.itemId.offerPercentage > 0){
+    finalPrice =
+    item.itemId.price -
+    (item.itemId.price * item.itemId.offerPercentage / 100);
+}
+%>
+
+<p class="price">
+
+<% if(item.itemId.offerPercentage > 0){ %>
+
+    ₹ <%= finalPrice %>
+
+    <span style="text-decoration:line-through;color:red;">
+        ₹ <%= item.itemId.price %>
+    </span>
+
+    <small style="color:green;">
+        <%= item.itemId.offerPercentage %>% OFF
+    </small>
+
+<% } else { %>
+
+    ₹ <%= item.itemId.price %>
+
+<% } %>
+
+</p>
+
+
+<p>
+Type : <%= item.itemType %>
+</p>
+
+</div>
+<div class="quantity-box">
+
+    <a href="/cart/decrease/<%= item._id %>"
+       class="qty-btn">−</a>
+
+    <span class="qty">
+        <%= item.quantity %>
+    </span>
+
+    <a href="#"
+   class="qty-btn"
+   onclick="increaseQuantity(
+       '<%= item._id %>',
+       <%= item.quantity %>,
+       <%= item.itemId.stock %>
+   )">
+   +
+</a>
+
+</div>
+
+<a
+href="/cart/remove/<%= item.itemId._id %>"
+class="remove"
+>
+Remove
+</a>
+
+</div>
+
+<% }) %>
+
+</div>
+
+<div class="summary">
+
+<h3>
+Book Found:
+<%= hasBook %>
+</h3>
+
+<h2>Summary</h2>
+
+<p>
+Total Items:
+<%= totalItems %>
+</p>
+
+<p>
+Total Price:
+
+₹
+
+<%= Number(totalAmount) %>
+
+</p>
+
+
+
+
+<a href="/checkout" class="checkout-btn">
+    Checkout
+</a>
+
+</div>
+
+</div>
+
+<% } %>
+
+</div>
+
+
+
+</body>
+</html>
+<script>
+function increaseQuantity(cartId, currentQty, stock){
+
+    if(currentQty >= stock){
+
+        Swal.fire({
+            icon: 'warning',
+            title: 'Stock Limit Reached',
+            text: `Only ${stock} items are available in stock.`,
+            confirmButtonText: 'OK'
+        });
+
+        return;
+    }
+
+    window.location.href = `/cart/increase/${cartId}`;
+}
+</script>

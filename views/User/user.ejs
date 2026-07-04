@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4f7fc;
+}
+
+.profile-card,
+.stats-card,
+.course-card,
+.offer-card,
+.referral-card,
+.orders-card,
+.settings-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.profile-img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #0d6efd;
+}
+
+.offer-card{
+    background:linear-gradient(135deg,#0d6efd,#6610f2);
+    color:white;
+}
+
+.referral-card{
+    background:#fff3cd;
+}
+
+.stat-number{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.course-img{
+    height:180px;
+    object-fit:cover;
+}
+
+.section-title{
+    font-weight:700;
+    margin-bottom:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container py-5">
+
+    <!-- PROFILE -->
+    <div class="card profile-card p-4 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <img src="https://via.placeholder.com/120"
+                     class="profile-img">
+            </div>
+
+            <div class="col-md-9">
+                <h2><%=user.name%></h2>
+                <p class="text-muted mb-1">
+                    <%=user.email%>
+                </p>
+
+                <p class="text-muted">
+                    <%=user.phone%>
+                </p>
+
+                <a href="/edituser"><button class="btn btn-primary">
+                    Edit Profile
+                </button>
+                </a>
+                <a href="/wallet"><button class="btn btn-primary">
+                    Wallet
+                </button>
+                </a>
+
+                <a href="/changePassword"><button class="btn btn-outline-secondary">
+                    Change Password
+                </button>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="row mb-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card p-4 text-center">
+                <div class="stat-number">12</div>
+                <p>Courses</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card p-4 text-center">
+                <div class="stat-number">8</div>
+                <p>Completed</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card p-4 text-center">
+                <div class="stat-number">5</div>
+                <p>Certificates</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card stats-card p-4 text-center">
+                <div class="stat-number">1200</div>
+                <p>Points</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECOMMENDED COURSES -->
+    <h3 class="section-title">
+        🔥 Recommended Courses
+    </h3>
+
+    <div class="row mb-5">
+
+        <div class="col-md-4 mb-3">
+            <div class="card course-card">
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                    class="card-img-top course-img">
+
+                <div class="card-body">
+                    <h5>Full Stack Development</h5>
+                    <p>₹9,999</p>
+
+                    <button
+    class="btn btn-primary"
+    onclick="window.location.href='/courses'">
+    View Courses
+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card course-card">
+                <img
+                    src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                    class="card-img-top course-img">
+
+                <div class="card-body">
+                    <h5>Cyber Security</h5>
+                    <p>₹7,999</p>
+
+                    <button
+    class="btn btn-primary"
+    onclick="window.location.href='/courses'">
+    View Courses
+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card course-card">
+                <img
+                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c"
+                    class="card-img-top course-img">
+
+                <div class="card-body">
+                    <h5>React & Node.js</h5>
+                    <p>₹4,999</p>
+
+                    <button
+    class="btn btn-primary"
+    onclick="window.location.href='/courses'">
+    View Courses
+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- OFFER -->
+    <div class="card offer-card p-5 mb-5">
+
+    <h2>🎉 First Purchase Offer</h2>
+
+    <p>
+    Get <strong>30% OFF</strong> on your first book purchase of ₹1500 or more.
+</p>
+    <p>
+        Apply this coupon code: <strong>first30
+    </p>
+
+    <h4>
+        Limited Time Offer
+    </h4>
+    
+
+    <a href="/books" class="btn btn-light mt-3">
+        Browse books
+    </a>
+
+</div>
+
+    <!-- REFERRAL -->
+    <div class="card referral-card p-4 mb-5">
+
+        <h3>💰 Refer & Earn</h3>
+
+        <p>
+            Earn ₹500 for every successful referral.
+        </p>
+
+        <div class="input-group">
+            <input
+                type="text"
+                class="form-control"
+                value="https://yourwebsite.com/ref/MITHUN500">
+
+            <button class="btn btn-success">
+                Copy Link
+            </button>
+        </div>
+
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="card p-4 mb-5">
+
+        <h3 class="mb-4">
+            📈 Learning Progress
+        </h3>
+
+        <p>JavaScript Mastery</p>
+        <div class="progress mb-3">
+            <div class="progress-bar"
+                 style="width:85%">
+                85%
+            </div>
+        </div>
+
+        <p>Node.js & Express</p>
+        <div class="progress mb-3">
+            <div class="progress-bar"
+                 style="width:60%">
+                60%
+            </div>
+        </div>
+
+        <p>Python Programming</p>
+        <div class="progress">
+            <div class="progress-bar"
+                 style="width:40%">
+                40%
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ORDERS -->
+    <div class="card orders-card p-4 mb-5">
+
+        <h3 class="mb-4">
+            🛒 Recent Orders
+        </h3>
+
+        <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Purchased Books</th>
+            <th>Date</th>
+            <th>Invoice</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <% orders.forEach(order => { %>
+            <tr>
+
+                <td>
+                    <% order.items.forEach(item => { %>
+                        <div>
+                            <%= item.itemId.title %>
+                            (Qty: <%= item.quantity %>)
+                        </div>
+                    <% }) %>
+                </td>
+
+                <td>
+                    <%= order.createdAt.toLocaleDateString() %>
+                </td>
+
+                <td class="text-center">
+    <a href="/download-invoice/<%= order._id %>"
+       class="btn btn-success btn-sm">
+        Download Invoice
+    </a>
+</td>
+
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+    </div>
+
+    <!-- SETTINGS -->
+   
+
+</div>
+
+</body>
+</html>

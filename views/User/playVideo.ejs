@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= course.title %> - Learn Hub</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">LearnHub</div>
+      <ul class="sidebar-nav">
+        <li><a href="/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="/courses"><i class="fa-solid fa-graduation-cap"></i> Browse Courses</a></li>
+        <li><a href="/cart"><i class="fa-solid fa-cart-shopping"></i> Cart</a></li>
+        <li><a href="/profile"><i class="fa-solid fa-user"></i> Profile</a></li>
+        <li><a href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <h1>Learning: <%= course.title %></h1>
+      </header>
+      <section class="video-section">
+        <video src="<%= course.video %>" controls style="width:100%; height:70vh; object-fit:contain;">
+        </video>
+        <p class="course-description" style="margin-top:15px; font-size:1.1rem; color:#555;">
+            <%= course.description || 'No description available' %>
+        </p>
+      </section>
+      <a href="/dashboard" class="btn btn-blue btn-block" style="margin-top:20px;">Back to Dashboard</a>
+    </main>
+  </div>
+</body>
+</html>

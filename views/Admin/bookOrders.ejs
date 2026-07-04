@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Orders</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+padding:30px;
+}
+
+.container{
+width:95%;
+margin:auto;
+}
+
+.heading{
+text-align:center;
+margin-bottom:30px;
+color:#333;
+}
+
+.table-container{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#00897b;
+color:white;
+padding:15px;
+text-align:left;
+}
+
+td{
+padding:15px;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f1f1;
+}
+
+.status{
+background:#4caf50;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+display:inline-block;
+}
+
+.address{
+line-height:1.8;
+}
+
+.empty{
+text-align:center;
+padding:20px;
+font-size:18px;
+color:gray;
+}
+.status-select{
+    padding:8px 12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    background:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    outline:none;
+    transition:all 0.3s ease;
+    min-width:150px;
+}
+
+.status-select:hover{
+    border-color:#00897b;
+}
+
+.status-select:focus{
+    border-color:#00897b;
+    box-shadow:0 0 8px rgba(0,137,123,0.3);
+}
+
+.status-form{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1 class="heading">
+📚 Book Orders
+</h1>
+
+<div class="table-container">
+
+<% if(bookOrders.length===0){ %>
+
+<div class="empty">
+
+No Book Orders Found
+
+</div>
+
+<% }else{ %>
+
+
+<table>
+
+<tr>
+    <th>Book Name</th>
+    <th>Price</th>
+    <th>Payment Status</th>
+    <th>Order Status</th>
+    <th>Customer Details</th>
+</tr>
+
+<% bookOrders.forEach(order => { %>
+
+    <% order.items.forEach(item => { %>
+
+        <% if(item.itemType === "Book"){ %>
+
+            <tr>
+
+                <td>
+                    <%= item.itemId.title %>
+                </td>
+
+                <td>
+                    ₹ <%= item.itemId.price %>
+                </td>
+
+                <td>
+                    <span class="status">
+                        <%= order.paymentStatus %>
+                    </span>
+                </td>
+
+               <td>
+    <form
+        action="/update-order-status/<%= order._id %>"
+        method="POST"
+        class="status-form"
+    >
+
+        <select
+            name="status"
+            class="status-select"
+            onchange="this.form.submit()"
+        >
+            <option value="Pending"
+                <%= order.status === 'Pending' ? 'selected' : '' %>>
+                🟡 Pending
+            </option>
+
+            <option value="Processing"
+                <%= order.status === 'Processing' ? 'selected' : '' %>>
+                🔵 Processing
+            </option>
+
+            <option value="Shipped"
+                <%= order.status === 'Shipped' ? 'selected' : '' %>>
+                🚚 Shipped
+            </option>
+
+            <option value="Delivered"
+                <%= order.status === 'Delivered' ? 'selected' : '' %>>
+                ✅ Delivered
+            </option>
+
+            <option value="Cancelled"
+                <%= order.status === 'Cancelled' ? 'selected' : '' %>>
+                ❌ Cancelled
+            </option>
+        </select>
+
+    </form>
+</td>
+
+                <td class="address">
+
+                    <strong>Name:</strong>
+                    <%= order.deliveryAddress?.name || "N/A" %>
+                    <%= order.deliveryAddress?.lastname || "" %>
+
+                    <br>
+
+                    <strong>Email:</strong>
+                    <%= order.deliveryAddress?.email || "N/A" %>
+
+                    <br>
+
+                    <strong>Phone:</strong>
+                    <%= order.deliveryAddress?.phone || "N/A" %>
+
+                    <br>
+
+                    <strong>Address:</strong>
+                    <%= order.deliveryAddress?.address || "N/A" %>
+
+                    <br>
+
+                    <strong>City:</strong>
+                    <%= order.deliveryAddress?.city || "N/A" %>
+
+                    <br>
+
+                    <strong>Postal Code:</strong>
+                    <%= order.deliveryAddress?.postalcode || "N/A" %>
+
+                </td>
+
+            </tr>
+
+        <% } %>
+
+    <% }) %>
+
+<% }) %>
+
+</table>
+
+
+
+<% } %>
+
+</div>
+
+</div>
+
+</body>
+</html>

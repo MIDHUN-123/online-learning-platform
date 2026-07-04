@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<title>Book Store</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.search{
+    width:40%;
+}
+
+.search input{
+    width:100%;
+    padding:12px 18px;
+    border:none;
+    outline:none;
+    border-radius:30px;
+    font-size:15px;
+}
+
+.nav-links select{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    outline:none;
+}
+
+/* Banner */
+
+.banner{
+    height:300px;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200")
+    center/cover;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    font-size:45px;
+    font-weight:700;
+
+    margin-bottom:40px;
+}
+
+/* Container */
+
+.container{
+    width:90%;
+    margin:auto;
+    padding-bottom:50px;
+}
+
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+/* Card */
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:0.3s;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+/* Wishlist */
+
+.wishlist-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:45px;
+    height:45px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ef4444;
+    font-size:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.wishlist-btn:hover{
+    transform:scale(1.1);
+    color:#dc2626;
+}
+
+/* Details */
+
+.details{
+    padding:20px;
+}
+
+.course-title{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:15px;
+    color:#111827;
+}
+
+.teacher,
+.rating,
+.stock{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.teacher{
+    color:#6b7280;
+}
+
+.teacher i{
+    color:#2563eb;
+}
+
+.rating{
+    color:#f59e0b;
+}
+
+.stock{
+    font-weight:600;
+}
+
+.stock .in-stock{
+    color:#16a34a;
+}
+
+.stock .out-stock{
+    color:#dc2626;
+}
+
+/* Price */
+
+.price{
+    font-size:28px;
+    color:#16a34a;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:#ef4444;
+    font-size:15px;
+    margin-left:10px;
+}
+
+.offer{
+    color:#dc2626;
+    font-size:14px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+/* Buttons */
+
+.cart-btn{
+    width:100%;
+    padding:14px;
+    background:#fb641b;
+    color:white;
+    border:none;
+    font-size:16px;
+    font-weight:600;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.cart-btn:hover{
+    background:#e55b12;
+}
+
+.out-btn{
+    width:100%;
+    padding:14px;
+    background:#dc2626;
+    color:white;
+    border:none;
+    font-size:16px;
+    font-weight:600;
+    border-radius:8px;
+    cursor:not-allowed;
+}
+
+.cart-btn i,
+.out-btn i{
+    margin-right:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-book-open"></i>
+        LearnHub
+    </div>
+
+    <div class="search">
+        <input type="text" placeholder="🔍 Search books...">
+    </div>
+
+    <div class="nav-links">
+        <select onchange="location=this.value">
+            <option value="/books">All Books</option>
+            <option value="/books/coding">Coding</option>
+            <option value="/books/non-coding">Non-Coding</option>
+        </select>
+    </div>
+
+</div>
+
+<div class="banner">
+    Discover Your Next Favorite Book
+</div>
+
+<div class="container">
+
+    <div class="course-grid">
+
+        <% book.forEach(b=>{ %>
+
+        <div class="card">
+
+            <img src="<%= b.image %>" alt="Book Image">
+
+            <form action="/wishlist/add/<%= b._id %>" method="POST">
+                <button type="submit" class="wishlist-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </form>
+
+            <div class="details">
+
+                <div class="course-title">
+                    <i class="fa-solid fa-book"></i>
+                    <%= b.title %>
+                </div>
+
+                <div class="teacher">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <%= b.author %>
+                </div>
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+
+                    <span>4.9 Rating</span>
+                </div>
+
+                <div class="stock">
+                    <% if(b.stock > 0){ %>
+
+                        <span class="in-stock">
+                            <i class="fa-solid fa-circle-check"></i>
+                            In Stock (<%= b.stock %>)
+                        </span>
+
+                    <% } else { %>
+
+                        <span class="out-stock">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            Out Of Stock
+                        </span>
+
+                    <% } %>
+                </div>
+
+                <div class="price">
+
+                    <% if(b.offerPercentage > 0){ %>
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <%= b.offerPrice %>
+
+                        <span class="old-price">
+                            ₹ <%= b.price %>
+                        </span>
+
+                        <div class="offer">
+                            <%= b.offerPercentage %>% OFF
+                        </div>
+
+                    <% } else { %>
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <%= b.price %>
+
+                    <% } %>
+
+                </div>
+
+                <% if(b.stock > 0){ %>
+
+                    <a href="/add_cart/<%= b._id %>/Book">
+                        <button class="cart-btn">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            Add To Cart
+                        </button>
+                    </a>
+
+                <% } else { %>
+
+                    <button class="out-btn" disabled>
+                        <i class="fa-solid fa-ban"></i>
+                        Out Of Stock
+                    </button>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

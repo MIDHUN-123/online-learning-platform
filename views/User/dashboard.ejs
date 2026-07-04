@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Dashboard - Learn Hub
+    </title>
+
+    <link rel="stylesheet" href="/styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            LearnHub
+        </div>
+
+        <ul class="sidebar-nav">
+
+            <li class="active">
+
+                <a href="/dashboard">
+
+                    <i class="fa-solid fa-gauge"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/courses">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    Browse Courses
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/cart">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Cart
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/orders">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    My Orders
+
+                </a>
+
+            </li>
+            <li>
+
+                <a href="/user">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    User
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/books">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    books
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/logout">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                    Logout
+
+                </a>
+
+            </li>
+
+            
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+
+                <h1>
+
+                    Welcome, <%= user?.name || 'Student' %> 👋&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+                    <div style="position:relative;display:inline-block;margin-left:20px;">
+
+    <a href="/notifications"
+       style="font-size:28px;text-decoration:none;position:relative;">
+        🔔
+    </a>
+
+    <% if(notificationCount && notificationCount > 0){ %>
+
+        <span style="
+            position:absolute;
+            top:-8px;
+            right:-10px;
+            background:#ef4444;
+            color:white;
+            min-width:22px;
+            height:22px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:12px;
+            font-weight:600;
+            border:2px solid white;
+        ">
+            <%= notificationCount %>
+        </span>
+
+    <% } %>
+
+</div>
+                </h1>
+                
+            </div>
+
+        </header>
+
+        <!-- USER INFO -->
+        <section class="user-info-card">
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <div>
+
+                    <span class="label">
+
+                        Email
+
+                    </span>
+
+                    <span class="value">
+
+                        <%= user?.email || 'No Email Available' %>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <div>
+
+                    <span class="label">
+
+                        Purchased Courses
+
+                    </span>
+
+                    <span class="value">
+
+                        <%= user?.courses?.length || 0 %>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COURSES -->
+        <section class="courses-section">
+
+            <div class="section-header">
+
+                <h2>
+
+                    My Courses
+
+                </h2>
+
+            </div>
+
+            <div class="dashboard-courses-grid">
+
+                <% if (!user || !user.courses || user.courses.length === 0) { %>
+
+                    <!-- EMPTY -->
+                    <div class="empty-course-box">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <h3>
+
+                            No Purchased Courses
+
+                        </h3>
+
+                        <p>
+
+                            Start learning by enrolling in courses.
+
+                        </p>
+
+                        <a 
+                            href="/courses"
+                            class="btn btn-blue btn-block"
+                        >
+
+                            Browse Courses
+
+                        </a>
+
+                    </div>
+
+                <% } else { %>
+
+                    <% user.courses.forEach(course => { %>
+
+                        <div class="dashboard-course-card">
+
+                            <!-- IMAGE -->
+                            <img 
+                                src="<%= course.image || '/images/default-course.jpg' %>" 
+                                alt="Course Image"
+                                class="course-thumbnail"
+                            >
+
+                            <!-- DETAILS -->
+                            <div class="course-details">
+
+                                <h3>
+
+                                    <%= course.title %>
+
+                                </h3>
+
+                                <p class="course-description">
+
+                                    <%= course.description || 'No description available' %>
+
+                                </p>
+
+                                <br>
+
+                                <!-- PROGRESS -->
+                                <div class="progress-container">
+
+                                    <div class="progress-top">
+
+                                        <span>
+
+                                            Progress
+
+                                        </span>
+
+                                        <strong>
+
+                                            <%= course.progress || 0 %>%
+
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="progress-bar-bg">
+
+                                        <div 
+                                            class="progress-bar-fill"
+                                            style="width:<%= course.progress || 0 %>%"
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- BUTTON -->
+                                <div class="course-actions">
+
+                                    <a 
+                                        href="/videoPage/<%= course._id %>"
+                                        class="btn btn-blue btn-block"
+                                    >
+
+                                        Continue Learning
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get('order') === 'success') {
+    Swal.fire({
+        icon: 'success',
+        title: 'Order Placed!',
+        text: 'Your order has been placed successfully.',
+        confirmButtonText: 'OK'
+    });
+
+    window.history.replaceState({}, document.title, "/dashboard");
+}
+</script>
+</body>
+
+</html>

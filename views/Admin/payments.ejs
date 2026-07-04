@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        table {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #333;
+            color: white;
+        }
+        .success { color: green; }
+        .failed { color: red; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">All Payment Details</h2>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Course</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Order ID</th>
+        <th>Payment ID</th>
+        <th>Date</th>
+    </tr>
+
+    <% payments.forEach(p => { %>
+        <tr>
+            <td><%= p.user ? p.user.email : "N/A" %></td>
+            <td><%= p.course ? p.course.title : "Deleted" %></td>
+            <td>₹<%= p.amount %></td>
+            <td class="<%= p.status === 'success' ? 'success' : 'failed' %>">
+                <%= p.status %>
+            </td>
+            <td><%= p.razorpay_order_id %></td>
+            <td><%= p.razorpay_payment_id %></td>
+            <td><%= new Date(p.createdAt).toLocaleString() %></td>
+        </tr>
+    <% }) %>
+
+</table>
+
+</body>
+</html>

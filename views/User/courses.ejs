@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalog - Learn Hub</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="catalog-page">
+
+<header>
+
+    <nav class="container">
+
+        <div class="logo">
+            Learn Hub
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="/">Home</a></li>
+
+            <li><a href="/courses">Courses</a></li>
+
+            <li><a href="/register">Register</a></li>
+
+            <li><a href="/login">Login</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<main class="catalog-main">
+
+<div class="container">
+
+<h1 class="catalog-title">
+
+Courses
+
+</h1>
+
+<div class="courses-catalog-grid">
+
+<% courses.forEach(course=>{ %>
+
+<div class="catalog-card">
+
+<div class="card-image">
+
+<img
+src="<%= course.image %>"
+alt="course"
+>
+
+</div>
+
+<div class="card-content">
+
+<h3>
+
+<%= course.title %>
+
+</h3>
+
+<p>
+
+<%= course.description %>
+
+</p>
+
+<% if(course.finalPrice < course.price){ %>
+
+<p style="margin-top:5px;">
+
+<span
+style="
+text-decoration:line-through;
+color:#888;
+margin-right:8px;
+">
+
+₹ <%= course.price %>
+
+</span>
+
+<span
+style="
+font-weight:bold;
+color:#0f9d58;
+font-size:1.1em;
+">
+
+₹ <%= Math.round(course.finalPrice) %>
+
+</span>
+
+<span
+style="
+color:#ea4335;
+font-size:0.9em;
+font-weight:bold;
+margin-left:8px;
+">
+
+(<%= offer.offerPercentage %>% OFF)
+
+</span>
+
+</p>
+
+<% }else{ %>
+
+<p
+style="
+font-weight:bold;
+margin-top:5px;
+">
+
+₹ <%= course.price %>
+
+</p>
+
+<% } %>
+
+<div
+class="card-action-buttons"
+style="
+display:flex;
+gap:10px;
+margin-top:15px;
+">
+
+<a
+href="/payment/<%= course._id %>"
+class="btn btn-green"
+>
+
+Purchase
+
+</a>
+
+<a
+href="/add_cart/<%= course._id %>/Course"
+class="btn btn-outline"
+style="
+border:1px solid #0f9d58;
+color:#0f9d58;
+background:transparent;
+padding:10px 15px;
+border-radius:4px;
+text-decoration:none;
+font-weight:600;
+"
+>
+
+Add To Cart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+
+<div class="container">
+
+<p>
+
+copy right
+
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>

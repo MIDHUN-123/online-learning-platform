@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - Razorpay</title>
+    <link rel="stylesheet" href="/styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="payment-page">
+    <div class="payment-container">
+        <div class="payment-card">
+
+            <div class="payment-header">
+                <h1 class="razorpay-logo">Razorpay</h1>
+                <p class="payment-subtitle">Secure Payment</p>
+
+                
+                
+<h2><%= course.title %></h2>
+
+<% if(finalPrice < course.price){ %>
+
+    <h2 class="payment-amount">
+
+        <span
+            style="
+                text-decoration: line-through;
+                color: gray;
+                font-size: 20px;
+                margin-right: 10px;
+            "
+        >
+            ₹<%= course.price %>
+        </span>
+
+        <br>
+
+        <span
+            style="
+                color: #0f9d58;
+                font-size: 32px;
+                font-weight: bold;
+            "
+        >
+            ₹<%= finalPrice %>
+        </span>
+
+    </h2>
+
+<% } else { %>
+
+    <h2 class="payment-amount">
+        ₹<%= course.price %>
+    </h2>
+
+<% } %>
+
+
+            </div>
+
+            <form class="payment-form" onsubmit="return false;">
+                <div class="payment-input-group">
+                    <label>Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+
+                <div class="payment-input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+
+                <div class="payment-input-group">
+                    <label>Phone</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                </div>
+
+                <button type="button" class="btn-pay">Pay Now</button>
+            </form>
+
+            <div class="payment-footer">
+                Powered by Razorpay
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ✅ Razorpay Script (MUST COME FIRST) -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.querySelector('.btn-pay').onclick = async function () {
+
+    console.log("Pay button clicked");
+
+    // 🔹 Get user input
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+
+    // 🔸 Validation
+    if (!name || !email || !phone) {
+        alert("Please fill all details");
+        return;
+    }
+
+    try {
+        // 🔹 Create order from backend
+        const res = await fetch('/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ courseId: "<%= course._id %>" })
+        });
+
+        const data = await res.json();
+        console.log("Order Data:", data);
+
+        // 🔹 Razorpay options
+        var options = {
+            key: "<%= key_id %>",
+            amount: data.amount,
+            currency: "INR",
+            name: data.course.title,
+            description: "Course Purchase",
+            order_id: data.id,
+
+            // ✅ SUCCESS HANDLER
+            handler: async function (response) {
+                console.log("Payment success:", response);
+
+                const verifyRes = await fetch('/verify-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature,
+                        courseId: "<%= course._id %>"
+                    })
+                });
+
+                const result = await verifyRes.json();
+
+                if (result.success) {
+                    alert("Payment Successful 🎉");
+                    window.location.href = "/dashboard";
+                } else {
+                    alert("Payment verification failed");
+                }
+            },
+
+            // ✅ PREFILL USER DETAILS
+            prefill: {
+                name: name,
+                email: email,
+                contact: phone
+            },
+
+            theme: {
+                color: "#3399cc"
+            }
+        };
+
+        // 🔹 Open Razorpay
+        var rzp = new Razorpay(options);
+
+        // ❌ PAYMENT FAILED HANDLER
+        rzp.on('payment.failed', function (response) {
+            console.log("Payment Failed:", response.error);
+            alert("Payment Failed ❌");
+        });
+
+        rzp.open();
+
+    } catch (err) {
+        console.log("Error:", err);
+        alert("Something went wrong");
+    }
+};
+</script>
+
+</body>
+</html>

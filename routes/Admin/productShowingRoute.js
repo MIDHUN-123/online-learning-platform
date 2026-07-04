@@ -1,0 +1,10 @@
+const express=require('express');
+const productShowingController=require('../../controllers/admin/productShowingController');
+const router=express.Router();
+router.get('/productShowing',productShowingController.loadProductLoading);
+router.get('/update-stock/:id',productShowingController.loadEditProductPage);
+router.post('/edit-stock/:id',productShowingController.updateStock);
+router.get('/edit-product/:id',productShowingController.loadEditBooks);
+router.post('/edit-product/:id',productShowingController.updateBook);
+router.get('/delete-product/:id',productShowingController.deleteBook);
+module.exports=router;

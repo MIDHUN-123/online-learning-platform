@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f8fafc;
+}
+
+.container{
+    width:92%;
+    max-width:1400px;
+    margin:40px auto;
+}
+
+.title{
+    text-align:center;
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:40px;
+    color:#1e293b;
+}
+
+.wishlist-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:all .3s ease;
+    border:1px solid #e2e8f0;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.details{
+    padding:25px;
+}
+
+.book-title{
+    font-size:24px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.author{
+    color:#64748b;
+    font-size:15px;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:32px;
+    font-weight:700;
+    color:#16a34a;
+    margin-bottom:25px;
+}
+
+.button-group{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    text-decoration:none;
+    text-align:center;
+    font-size:15px;
+    font-weight:600;
+    transition:all .3s ease;
+}
+
+.cart-btn{
+    background:#2563eb;
+    color:white;
+}
+
+.cart-btn:hover{
+    background:#1d4ed8;
+}
+
+.remove-btn{
+    background:#ef4444;
+    color:white;
+}
+
+.remove-btn:hover{
+    background:#dc2626;
+}
+
+.empty{
+    text-align:center;
+    background:white;
+    padding:100px 20px;
+    border-radius:25px;
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+.empty i{
+    font-size:90px;
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+.empty h2{
+    color:#334155;
+    font-size:32px;
+}
+
+.empty p{
+    color:#64748b;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">
+        <i class="fa-solid fa-heart" style="color:red"></i>
+        My Wishlist
+    </h1>
+
+    <% if(!wishlist || wishlist.items.length === 0){ %>
+
+        <div class="empty">
+
+            <i class="fa-regular fa-heart"></i>
+
+            <h2>Your Wishlist is Empty</h2>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="wishlist-grid">
+
+            <% wishlist.items.forEach(item => { %>
+
+                <div class="card">
+
+    <img src="<%= item.itemId.image %>" alt="Book">
+
+    <div class="details">
+
+        <div class="book-title">
+            <%= item.itemId.title %>
+        </div>
+
+        <div class="author">
+            By <%= item.itemId.author %>
+        </div>
+
+        <div class="price">
+            ₹ <%= item.itemId.price %>
+        </div>
+
+        <div class="button-group">
+
+            <a href="/add_cart/<%= item.itemId._id %>/Book"
+               class="btn cart-btn">
+               <i class="fa-solid fa-cart-shopping"></i>
+               Add to Cart
+            </a>
+
+            <a href="/wishlist/remove/<%= item.itemId._id %>"
+               class="btn remove-btn">
+               <i class="fa-solid fa-trash"></i>
+               Remove
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>

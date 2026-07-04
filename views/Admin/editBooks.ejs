@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Book</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h2{
+    color:#333;
+    font-size:32px;
+}
+
+.title p{
+    color:#777;
+    margin-top:10px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#444;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:2px solid #e5e7eb;
+    border-radius:10px;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#4f46e5;
+}
+
+textarea{
+    resize:none;
+}
+
+.image-preview{
+    width:120px;
+    height:160px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid #ddd;
+    margin-top:10px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+.update-btn{
+    flex:1;
+    background:#4f46e5;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.update-btn:hover{
+    background:#4338ca;
+}
+
+.cancel-btn{
+    flex:1;
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+    text-align:center;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+}
+
+.cancel-btn:hover{
+    background:#dc2626;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="title">
+            <h2>Edit Book</h2>
+            <p>Update book information and inventory details</p>
+        </div>
+
+        <form action="/admin/edit-product/<%= book._id %>" method="POST">
+
+            <div class="form-group">
+                <label>Book Title</label>
+                <input
+                    type="text"
+                    name="title"
+                    value="<%= book.title %>"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Author</label>
+                <input
+                    type="text"
+                    name="author"
+                    value="<%= book.author %>"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category">
+
+                    <option value="Coding"
+                        <%= book.category === 'Coding' ? 'selected' : '' %>>
+                        Coding
+                    </option>
+
+                    <option value="Non-Coding"
+                        <%= book.category === 'Non-Coding' ? 'selected' : '' %>>
+                        Non-Coding
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea
+                    name="description"
+                    rows="5"
+                    required><%= book.description %></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input
+                    type="number"
+                    name="price"
+                    value="<%= book.price %>"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Stock</label>
+                <input
+                    type="number"
+                    name="stock"
+                    value="<%= book.stock %>"
+                    min="0"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Image URL</label>
+                <input
+                    type="text"
+                    name="image"
+                    value="<%= book.image %>"
+                    required>
+
+                <img
+                    src="<%= book.image %>"
+                    alt="Book Image"
+                    class="image-preview">
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="update-btn">
+                    Update Book
+                </button>
+
+                <a href="/admin/productShowing" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Book Stock</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.stock-card{
+    width:420px;
+    background:#fff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h2{
+    color:#333;
+    margin-bottom:10px;
+}
+
+.book-name{
+    color:#666;
+    font-size:16px;
+}
+
+.book-name span{
+    color:#4f46e5;
+    font-weight:600;
+}
+
+.form-group{
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    color:#444;
+    font-weight:500;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:2px solid #e5e7eb;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+input:focus{
+    border-color:#4f46e5;
+}
+
+.current-stock{
+    margin-top:12px;
+    color:#16a34a;
+    font-size:14px;
+    font-weight:600;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+}
+
+.update-btn{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#4f46e5;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.update-btn:hover{
+    background:#4338ca;
+}
+
+.cancel-btn{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#ef4444;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    text-decoration:none;
+    text-align:center;
+    transition:.3s;
+}
+
+.cancel-btn:hover{
+    background:#dc2626;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stock-card">
+
+    <div class="header">
+        <h2>Update Stock</h2>
+
+        <div class="book-name">
+            Book: <span><%= book.title %></span>
+        </div>
+    </div>
+
+    <form action="/admin/edit-stock/<%= book._id %>" method="POST">
+
+        <div class="form-group">
+            <label>New Stock Quantity</label>
+
+            <input
+                type="number"
+                name="stock"
+                value="<%= book.stock %>"
+                min="0"
+                required
+            >
+
+            <div class="current-stock">
+                Current Stock: <%= book.stock %>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="update-btn">
+                Update Stock
+            </button>
+
+            <a href="/admin/productShowing" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

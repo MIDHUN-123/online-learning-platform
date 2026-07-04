@@ -1,0 +1,60 @@
+let mongoose=require('mongoose');
+let userSchema=new mongoose.Schema({
+     name:{
+        type:String,
+        required:true
+     },
+     email:{
+        type:String,
+        required:true
+     },
+     phone:{
+        type:Number,
+        required:false
+     },
+     password:{
+        type:String,
+        required:false
+     },
+     isVerified:{
+      type:Boolean,
+      default:false
+     },
+     otp:{
+      type:String,
+     },
+     otpExpiry:{
+      type:Date
+     },
+
+     googleId:{
+      type:String,
+      default:null
+     },
+     
+     courses:[
+      {
+         type:mongoose.Schema.Types.ObjectId,
+         ref:'Course'
+      }
+     ],
+     cart:[{
+      itemId:{
+         type:mongoose.Schema.Types.ObjectId,
+         refPath:'cart.itemType'
+      },
+      itemType:{
+         type:String,
+         enum:['Course','Book']
+      },
+      quantity:{
+         type:Number,
+         default:1
+      }
+   }
+     ]
+     
+},{
+   timestamps:true
+});
+module.exports=mongoose.model('users',userSchema);

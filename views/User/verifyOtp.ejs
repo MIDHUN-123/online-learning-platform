@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .otp-modal{
+            width:420px;
+            background:#fff;
+            padding:40px 30px;
+            border-radius:20px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        .icon{
+            width:80px;
+            height:80px;
+            border-radius:50%;
+            background:#eef2ff;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:35px;
+            margin:0 auto 20px;
+        }
+
+        h2{
+            color:#333;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:25px;
+            line-height:1.6;
+        }
+
+        .email{
+            color:#4f46e5;
+            font-weight:bold;
+        }
+
+        .otp-container{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+            margin-bottom:25px;
+        }
+
+        .otp-box{
+            width:50px;
+            height:60px;
+            border:2px solid #ddd;
+            border-radius:12px;
+            text-align:center;
+            font-size:24px;
+            font-weight:bold;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .otp-box:focus{
+            border-color:#4f46e5;
+            box-shadow:0 0 10px rgba(79,70,229,0.3);
+        }
+
+        .verify-btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:#4f46e5;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .verify-btn:hover{
+            background:#4338ca;
+        }
+
+        .resend{
+            margin-top:20px;
+            color:#666;
+        }
+
+        .resend a{
+            text-decoration:none;
+            color:#4f46e5;
+            font-weight:bold;
+        }
+
+        .timer{
+            margin-top:15px;
+            color:#999;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="otp-modal">
+
+    <div class="icon">
+        📧
+    </div>
+
+    <h2>Email Verification</h2>
+
+    <p>
+        We have sent a 6-digit OTP to
+        <br>
+        <span class="email"><%= email %></span>
+    </p>
+
+    <form action="/verifyOtp" method="POST">
+
+        <input type="hidden" name="email" value="<%= email %>">
+        <input type="hidden" name="otp" id="otp">
+
+        <div class="otp-container">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+        </div>
+
+        <button type="submit" class="verify-btn">
+            Verify OTP
+        </button>
+
+    </form>
+
+    <div class="resend">
+        Didn't receive the OTP?
+        <a href="/resendOtp?email=<%= email %>">
+            Resend OTP
+        </a>
+    </div>
+
+    <div class="timer">
+        OTP expires in 5 minutes
+    </div>
+
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('.otp-box');
+    const otpField = document.getElementById('otp');
+
+    inputs.forEach((input, index) => {
+
+        input.addEventListener('input', () => {
+
+            if(input.value.length === 1 && index < inputs.length - 1){
+                inputs[index + 1].focus();
+            }
+
+            otpField.value = [...inputs]
+                .map(input => input.value)
+                .join('');
+        });
+
+        input.addEventListener('keydown', (e) => {
+
+            if(
+                e.key === 'Backspace' &&
+                input.value === '' &&
+                index > 0
+            ){
+                inputs[index - 1].focus();
+            }
+
+        });
+
+    });
+
+    inputs[0].focus();
+</script>
+
+</body>
+</html>
+

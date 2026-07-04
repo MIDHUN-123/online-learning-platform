@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation Requests</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Cancellation Requests
+    </h2>
+
+    <% if(orders.length === 0){ %>
+
+        <div class="alert alert-info">
+            No cancellation requests found.
+        </div>
+
+    <% } else { %>
+
+        <% orders.forEach(order => { %>
+
+            <div class="card mb-4 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Order ID:
+                        <%= order._id %>
+                    </h5>
+
+                    <p>
+                        <strong>User:</strong>
+                        <%= order.user?.name || 'Unknown User' %>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <%= order.user?.email || 'N/A' %>
+                    </p>
+
+                    <p>
+                        <strong>Reason:</strong>
+                        <%= order.cancelReason || 'No reason provided' %>
+                    </p>
+
+                    <p>
+                        <strong>Total Amount:</strong>
+                        ₹<%= order.totalAmount %>
+                    </p>
+
+                    
+<p>
+    <strong>Status:</strong>
+
+    <% if(order.returnStatus === 'requested'){ %>
+
+        <span class="badge bg-info">
+            Return Requested
+        </span>
+
+    <% } else { %>
+
+        <span class="badge bg-warning text-dark">
+            <%= order.cancelStatus %>
+        </span>
+
+    <% } %>
+</p>
+
+<!-- Return Request -->
+<% if(order.returnStatus === 'requested'){ %>
+
+    <p>
+        <strong>Return Reason:</strong>
+        <%= order.returnReason || 'No reason provided' %>
+    </p>
+
+    <form
+        action="/admin/approve-return/<%= order._id %>"
+        method="POST">
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+
+            Approve Return
+
+        </button>
+
+    </form>
+
+<!-- Cancellation Request -->
+<% } else { %>
+
+    <form
+        action="/admin/approve-refund/<%= order._id %>"
+        method="POST">
+
+        <button
+            type="submit"
+            class="btn btn-success">
+
+            Approve Refund
+
+        </button>
+
+    </form>
+
+<% } %>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>
+
