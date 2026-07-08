@@ -1,6 +1,6 @@
 const Books=require('../../model/bookSchema');
 const loadBookPage=async (req,res)=>{
-    res.render('admin/add_books');
+    res.render('Admin/add_books');
 }
 
 const addBooks=async(req,res)=>{

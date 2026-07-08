@@ -10,7 +10,7 @@ null,
 )
 );
         const bookOrders=orders.filter(order=>order.items.some(item=>item.itemType==="Book"));
-        res.render('admin/bookOrders',{
+        res.render('Admin/bookOrders',{
             bookOrders
         });
     }catch(err){

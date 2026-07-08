@@ -34,7 +34,7 @@ const updateStock=async(req,res)=>{
 
 const loadEditBooks=async(req,res)=>{
     const book=await Book.findById(req.params.id);
-    res.render('admin/EditBooks',{book})
+    res.render('Admin/EditBooks',{book})
 }
 
 const updateBook=async(req,res)=>{

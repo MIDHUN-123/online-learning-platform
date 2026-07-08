@@ -2,7 +2,7 @@ const Offer = require('../../model/offerSchema');
 const loadOfferPage = async(req,res)=>{
     try{
         const offers = await Offer.find();
-        res.render('admin/offerList',{
+        res.render('Admin/offerList',{
             offers
         });
     }catch(err){
