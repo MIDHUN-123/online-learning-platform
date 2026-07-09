@@ -1,395 +1,1149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Book Store | Discover & Buy Books Online</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Roboto (Flipkart's default font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --fk-blue: #2874f0;
+            --fk-blue-dark: #1d5ec4;
+            --fk-orange: #fb641b;
+            --fk-orange-dark: #e55b12;
+            --fk-yellow: #ff9f00;
+            --fk-green: #388e3c;
+            --fk-green-light: #e8f5e9;
+            --fk-red: #ff6161;
+            --bg-light: #f1f3f6;
+            --text-dark: #212121;
+            --text-muted: #878787;
+            --border-color: #f0f0f0;
+            --card-shadow: 0 2px 4px 0 rgba(0,0,0,.08);
+            --transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
 
-<title>Book Store</title>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
 
-<style>
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
+        /* --- NAVBAR --- */
+        .navbar-wrapper {
+            background-color: var(--fk-blue);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.1);
+        }
 
-body{
-    background:#f4f6f9;
-}
+        .navbar {
+            width: 100%;
+            max-width: 1248px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
 
-/* Navbar */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-grow: 1;
+            max-width: 800px;
+        }
 
-.navbar{
-    background:linear-gradient(135deg,#2563eb,#1d4ed8);
-    padding:18px 50px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    color:white;
-    box-shadow:0 4px 15px rgba(0,0,0,.1);
-}
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: white;
+            line-height: 1;
+        }
 
-.logo{
-    font-size:30px;
-    font-weight:700;
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
+        .logo-main {
+            font-size: 20px;
+            font-weight: 700;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-.search{
-    width:40%;
-}
+        .logo-sub {
+            font-size: 11px;
+            font-style: italic;
+            color: #f0f0f0;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
 
-.search input{
-    width:100%;
-    padding:12px 18px;
-    border:none;
-    outline:none;
-    border-radius:30px;
-    font-size:15px;
-}
+        .logo-sub .plus-text {
+            color: var(--fk-yellow);
+            font-weight: 700;
+        }
 
-.nav-links select{
-    padding:12px 18px;
-    border:none;
-    border-radius:10px;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    outline:none;
-}
+        .logo-sub img {
+            width: 10px;
+            height: 10px;
+        }
 
-/* Banner */
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 564px;
+            background: white;
+            border-radius: 2px;
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.23);
+            display: flex;
+            align-items: center;
+        }
 
-.banner{
-    height:300px;
-    background:
-    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200")
-    center/cover;
+        .search-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 9px 16px;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: transparent;
+        }
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+        .search-input::placeholder {
+            color: #9e9e9e;
+        }
 
-    color:white;
-    font-size:45px;
-    font-weight:700;
+        .search-button {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 0 16px;
+            color: var(--fk-blue);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-    margin-bottom:40px;
-}
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            color: white;
+        }
 
-/* Container */
+        .login-btn {
+            background: white;
+            color: var(--fk-blue);
+            border: 1px solid white;
+            border-radius: 2px;
+            padding: 5px 40px;
+            font-weight: 500;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
 
-.container{
-    width:90%;
-    margin:auto;
-    padding-bottom:50px;
-}
+        .login-btn:hover {
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.15);
+        }
 
-.course-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
 
-/* Card */
+        .nav-link:hover {
+            color: rgba(255,255,255,0.9);
+        }
 
-.card{
-    background:white;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 5px 20px rgba(0,0,0,.08);
-    transition:0.3s;
-    position:relative;
-}
+        .cart-badge-container {
+            position: relative;
+            display: inline-block;
+        }
 
-.card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 12px 30px rgba(0,0,0,.15);
-}
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6161;
+            color: white;
+            font-size: 9px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            border: 1px solid var(--fk-blue);
+        }
 
-.card img{
-    width:100%;
-    height:240px;
-    object-fit:cover;
-}
 
-/* Wishlist */
+        /* --- SUB NAVIGATION (Category Strip) --- */
+        .sub-nav {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 1px 1px 0 rgba(0,0,0,.08);
+        }
 
-.wishlist-btn{
-    position:absolute;
-    top:15px;
-    right:15px;
-    width:45px;
-    height:45px;
-    background:white;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#ef4444;
-    font-size:20px;
-    box-shadow:0 4px 12px rgba(0,0,0,.15);
-    border:none;
-    cursor:pointer;
-    transition:0.3s;
-}
+        .sub-nav-container {
+            max-width: 1248px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            overflow-x: auto;
+        }
 
-.wishlist-btn:hover{
-    transform:scale(1.1);
-    color:#dc2626;
-}
+        .sub-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 13px;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 80px;
+        }
 
-/* Details */
+        .sub-nav-item:hover {
+            color: var(--fk-blue);
+        }
 
-.details{
-    padding:20px;
-}
+        .sub-nav-item img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
 
-.course-title{
-    font-size:22px;
-    font-weight:700;
-    margin-bottom:15px;
-    color:#111827;
-}
 
-.teacher,
-.rating,
-.stock{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:12px;
-    font-size:15px;
-}
+        /* --- PAGE LAYOUT CONTAINER --- */
+        .page-container {
+            max-width: 1248px;
+            width: 100%;
+            margin: 12px auto;
+            padding: 0 16px;
+            display: flex;
+            gap: 16px;
+            flex-grow: 1;
+        }
 
-.teacher{
-    color:#6b7280;
-}
+        /* --- SIDEBAR FILTERS --- */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: var(--card-shadow);
+            border-radius: 2px;
+            align-self: flex-start;
+            flex-shrink: 0;
+        }
 
-.teacher i{
-    color:#2563eb;
-}
+        .filter-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.rating{
-    color:#f59e0b;
-}
+        .filter-header h2 {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
 
-.stock{
-    font-weight:600;
-}
+        .clear-all {
+            color: var(--fk-blue);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+        }
 
-.stock .in-stock{
-    color:#16a34a;
-}
+        .filter-section {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
 
-.stock .out-stock{
-    color:#dc2626;
-}
+        .filter-section-title {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
 
-/* Price */
+        .category-list {
+            list-style: none;
+        }
 
-.price{
-    font-size:28px;
-    color:#16a34a;
-    font-weight:bold;
-    margin-bottom:20px;
-}
+        .category-list li {
+            margin-bottom: 8px;
+        }
 
-.old-price{
-    text-decoration:line-through;
-    color:#ef4444;
-    font-size:15px;
-    margin-left:10px;
-}
+        .category-list a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
 
-.offer{
-    color:#dc2626;
-    font-size:14px;
-    font-weight:bold;
-    margin-top:5px;
-}
+        .category-list a:hover,
+        .category-list a.active {
+            color: var(--fk-blue);
+            font-weight: 500;
+        }
 
-/* Buttons */
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
 
-.cart-btn{
-    width:100%;
-    padding:14px;
-    background:#fb641b;
-    color:white;
-    border:none;
-    font-size:16px;
-    font-weight:600;
-    border-radius:8px;
-    cursor:pointer;
-    transition:0.3s;
-}
+        .checkbox-container input {
+            cursor: pointer;
+            width: 14px;
+            height: 14px;
+        }
 
-.cart-btn:hover{
-    background:#e55b12;
-}
+        .rating-stars {
+            color: var(--fk-yellow);
+            font-size: 11px;
+            margin-left: 4px;
+        }
 
-.out-btn{
-    width:100%;
-    padding:14px;
-    background:#dc2626;
-    color:white;
-    border:none;
-    font-size:16px;
-    font-weight:600;
-    border-radius:8px;
-    cursor:not-allowed;
-}
 
-.cart-btn i,
-.out-btn i{
-    margin-right:8px;
-}
+        /* --- MAIN PRODUCTS CONTENT --- */
+        .main-content {
+            flex-grow: 1;
+            background: white;
+            box-shadow: var(--card-shadow);
+            border-radius: 2px;
+            display: flex;
+            flex-direction: column;
+        }
 
-</style>
+        /* Sort Bar & Header */
+        .listing-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumbs {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .breadcrumbs a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--fk-blue);
+        }
+
+        .listing-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .listing-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .results-count {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        /* Sort options inside Listing Header */
+        .sort-bar {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sort-title {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-right: 8px;
+        }
+
+        .sort-option {
+            text-decoration: none;
+            color: var(--text-dark);
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sort-option.active {
+            color: var(--fk-blue);
+            font-weight: 500;
+            border-bottom-color: var(--fk-blue);
+        }
+
+        .sort-option:hover {
+            color: var(--fk-blue);
+        }
+
+        /* Category Filter Selector integrated from user's code */
+        .sort-category-filter {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-category-filter label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .sort-category-filter select {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            background-color: white;
+            outline: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .sort-category-filter select:focus {
+            border-color: var(--fk-blue);
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            border-collapse: collapse;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 14px 28px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.08);
+            z-index: 2;
+            transform: translateY(-2px);
+        }
+
+        /* Wishlist Button styling */
+        .wishlist-form {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+        }
+
+        .wishlist-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.08);
+            transition: var(--transition);
+            color: #d5d5d5;
+            outline: none;
+        }
+
+        .wishlist-btn:hover {
+            transform: scale(1.1);
+            color: #ff4343;
+            box-shadow: 0 3px 6px 0 rgba(0,0,0,.15);
+        }
+
+        .wishlist-btn.active {
+            color: #ff4343;
+        }
+
+        /* Image Wrapper */
+        .product-image-container {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            position: relative;
+        }
+
+        .product-image {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.04);
+        }
+
+        /* Details */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin-bottom: 4px;
+            text-decoration: none;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 38px;
+        }
+
+        .product-title:hover {
+            color: var(--fk-blue);
+        }
+
+        .product-author {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* Rating Row */
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rating-badge {
+            background-color: var(--fk-green);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .rating-badge i {
+            font-size: 8px;
+        }
+
+        .rating-reviews {
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Flipkart Assured Badge */
+        .fassured-badge {
+            height: 15px;
+            object-fit: contain;
+            margin-left: 2px;
+        }
+
+        /* Price Row */
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .offer-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .original-price {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .discount-percentage {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--fk-green);
+            margin-left: 8px;
+        }
+
+        /* Stock Info */
+        .stock-status-row {
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .in-stock-tag {
+            color: var(--fk-green);
+            background-color: #f1fcf2;
+            padding: 2px 6px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .out-stock-tag {
+            color: var(--fk-red);
+            background-color: #fff5f5;
+            padding: 2px 6px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Buy & Cart Buttons */
+        .card-actions {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .cart-btn-link {
+            text-decoration: none;
+            display: block;
+            width: 100%;
+        }
+
+        .cart-action-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--fk-orange);
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 1px 2px 0 rgba(0,0,0,.1);
+            text-transform: uppercase;
+        }
+
+        .cart-action-btn:hover {
+            background-color: var(--fk-orange-dark);
+            box-shadow: 0 2px 4px 0 rgba(0,0,0,.15);
+        }
+
+        .out-of-stock-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #e0e0e0;
+            color: #8c8c8c;
+            border: none;
+            border-radius: 2px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: not-allowed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #172337;
+            color: white;
+            padding: 40px 16px 20px 16px;
+            margin-top: auto;
+            font-size: 12px;
+        }
+
+        .footer-container {
+            max-width: 1248px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            border-bottom: 1px solid #454d5e;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: #878787;
+            font-size: 12px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-col-address {
+            border-left: 1px solid #454d5e;
+            padding-left: 24px;
+        }
+
+        .footer-col-address p {
+            line-height: 1.4;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            max-width: 1248px;
+            margin: 20px auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: white;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-bottom-links i {
+            color: #ff9f00;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--fk-blue);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none; /* Hide sidebar filters on smaller screens to act like Flipkart mobile */
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            .sub-nav-container {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                height: auto;
+                padding: 8px 16px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .nav-left {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .search-container {
+                max-width: 100%;
+                order: 3;
+                width: 100%;
+                margin-top: 4px;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: space-around;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                padding-top: 8px;
+            }
+            .login-btn {
+                padding: 4px 20px;
+            }
+            .sub-nav-container {
+                justify-content: flex-start;
+            }
+            .footer-col-address {
+                border-left: none;
+                padding-left: 0;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="navbar">
+    <!-- Top Navbar -->
+    <div class="navbar-wrapper">
+        <div class="navbar">
+            <div class="nav-left">
+                <!-- Flipkart styled Logo -->
+                <a href="/" class="logo-container">
+                    <span class="logo-main">
+                        <i class="fa-solid fa-book-open" style="margin-right: 4px;"></i>LearnHub
+                    </span>
+                    
+                </a>
 
-    <div class="logo">
-        <i class="fa-solid fa-book-open"></i>
-        LearnHub
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search for books, authors and more">
+                    <button class="search-button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <!-- Login Button -->
+                
+                
+                
+                
+                <!-- More Dropdown -->
+                
+                
+                <!-- Cart Link with icon & count -->
+                <a href="/cart" class="nav-link">
+                    <div class="cart-badge-container">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                    <span>Cart</span>
+                </a>
+            </div>
+        </div>
     </div>
 
-    <div class="search">
-        <input type="text" placeholder="🔍 Search books...">
+    <!-- Category Strip (Sub-navbar) -->
+    <div class="sub-nav">
+        <div class="sub-nav-container">
+            <a href="/books" class="sub-nav-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="All Books">
+                <span>All Books</span>
+            </a>
+            <a href="/books/coding" class="sub-nav-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2010/2010990.png" alt="Coding">
+                <span>Coding</span>
+            </a>
+            <a href="/books/non-coding" class="sub-nav-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3429/3429382.png" alt="Non-Coding">
+                <span>Non-Coding</span>
+            </a>
+            <a href="#" class="sub-nav-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3534/3534065.png" alt="New Arrivals">
+                <span>New Arrivals</span>
+            </a>
+            <a href="#" class="sub-nav-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/744/744922.png" alt="Bestsellers">
+                <span>Bestsellers</span>
+            </a>
+            
+        </div>
     </div>
 
-    <div class="nav-links">
-        <select onchange="location=this.value">
-            <option value="/books">All Books</option>
-            <option value="/books/coding">Coding</option>
-            <option value="/books/non-coding">Non-Coding</option>
-        </select>
-    </div>
+    <!-- Page Content Area -->
+    <div class="page-container">
+        
+        <!-- Sidebar Filters -->
+        <div class="sidebar">
+            <div class="filter-header">
+                <h2>Filters</h2>
+                <a href="/books" class="clear-all">CLEAR ALL</a>
+            </div>
+            
+            <!-- Category Filter Section -->
+            <div class="filter-section">
+                <div class="filter-section-title">Categories</div>
+                <ul class="category-list">
+                    <li><a href="/books" class="active">All Books</a></li>
+                    <li><a href="/books/coding">Coding Books</a></li>
+                    <li><a href="/books/non-coding">Non-Coding Books</a></li>
+                </ul>
+            </div>
 
-</div>
+            <!-- Price Filter Section -->
+            <div class="filter-section">
+                <div class="filter-section-title">Price</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <select style="width: 45%; padding: 4px; border: 1px solid #ddd; font-size: 13px;">
+                        <option>Min</option>
+                        <option>₹100</option>
+                        <option>₹200</option>
+                        <option>₹500</option>
+                    </select>
+                    <span style="color: var(--text-muted); font-size: 13px;">to</span>
+                    <select style="width: 45%; padding: 4px; border: 1px solid #ddd; font-size: 13px;">
+                        <option>₹500+</option>
+                        <option>₹1000</option>
+                        <option>₹2000</option>
+                        <option>Max</option>
+                    </select>
+                </div>
+            </div>
 
-<div class="banner">
-    Discover Your Next Favorite Book
-</div>
+            <!-- Rating Filter Section -->
+            <div class="filter-section">
+                <div class="filter-section-title">Customer Ratings</div>
+                <label class="checkbox-container">
+                    <input type="checkbox" checked>
+                    <span>4★ & above</span>
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox">
+                    <span>3★ & above</span>
+                </label>
+                <label class="checkbox-container">
+                    <input type="checkbox">
+                    <span>2★ & above</span>
+                </label>
+            </div>
 
-<div class="container">
+            <!-- Availability Filter Section -->
+            <div class="filter-section">
+                <div class="filter-section-title">Availability</div>
+                <label class="checkbox-container">
+                    <input type="checkbox">
+                    <span>Exclude Out of Stock</span>
+                </label>
+            </div>
 
-    <div class="course-grid">
+            <!-- Discount Filter Section -->
+            
+        </div>
 
-        <% book.forEach(b=>{ %>
-
-        <div class="card">
-
-            <img src="<%= b.image %>" alt="Book Image">
-
-            <form action="/wishlist/add/<%= b._id %>" method="POST">
-                <button type="submit" class="wishlist-btn">
-                    <i class="fa-regular fa-heart"></i>
-                </button>
-            </form>
-
-            <div class="details">
-
-                <div class="course-title">
-                    <i class="fa-solid fa-book"></i>
-                    <%= b.title %>
+        <!-- Main Products Panel -->
+        <div class="main-content">
+            
+            <!-- Breadcrumbs, Title and Sort Options Bar -->
+            <div class="listing-header">
+                <div class="breadcrumbs">
+                    <a href="/">Home</a> <i class="fa-solid fa-chevron-right" style="font-size: 8px;"></i>
+                    <a href="/books">Books</a> <i class="fa-solid fa-chevron-right" style="font-size: 8px;"></i>
+                    <span style="font-weight: 500;">All Products</span>
                 </div>
 
-                <div class="teacher">
-                    <i class="fa-solid fa-user-pen"></i>
-                    <%= b.author %>
+                <div class="listing-title-row">
+                    <h1 class="listing-title">
+                        Books Store
+                        <span class="results-count">(Showing <%= book.length %> books)</span>
+                    </h1>
                 </div>
 
-                <div class="rating">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
+                <!-- Flipkart-style Sort Tabs & Category Select Dropdown -->
+                <div class="sort-bar">
+                    <span class="sort-title">Sort By</span>
+                    <span class="sort-option active">Popularity</span>
+                    <span class="sort-option">Price -- Low to High</span>
+                    <span class="sort-option">Price -- High to Low</span>
+                    <span class="sort-option">Newest First</span>
 
-                    <span>4.9 Rating</span>
+                    <!-- Category Selector from User's original code, styled beautifully -->
+                    <div class="sort-category-filter">
+                        <label for="categoryFilter"><i class="fa-solid fa-filter"></i> Category Filter:</label>
+                        <select id="categoryFilter" onchange="location=this.value">
+                            <option value="/books">All Books</option>
+                            <option value="/books/coding">Coding</option>
+                            <option value="/books/non-coding">Non-Coding</option>
+                        </select>
+                    </div>
                 </div>
+            </div>
 
-                <div class="stock">
-                    <% if(b.stock > 0){ %>
+            <!-- Products Catalog Grid -->
+            <div class="product-grid">
 
-                        <span class="in-stock">
-                            <i class="fa-solid fa-circle-check"></i>
-                            In Stock (<%= b.stock %>)
-                        </span>
+                <% book.forEach(b=>{ %>
 
-                    <% } else { %>
+                <div class="product-card">
 
-                        <span class="out-stock">
-                            <i class="fa-solid fa-circle-xmark"></i>
-                            Out Of Stock
-                        </span>
+                    <!-- Wishlist Button -->
+                    <form action="/wishlist/add/<%= b._id %>" method="POST" class="wishlist-form">
+                        <button type="submit" class="wishlist-btn" title="Add to Wishlist">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </form>
 
-                    <% } %>
-                </div>
+                    <!-- Product Image Wrapper -->
+                    <div class="product-image-container">
+                        <img src="<%= b.image %>" alt="<%= b.title %>" class="product-image" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=300'">
+                    </div>
 
-                <div class="price">
+                    <!-- Details Area -->
+                    <div class="product-details">
+                        <!-- Book Title -->
+                        <a href="#" class="product-title" title="<%= b.title %>">
+                            <%= b.title %>
+                        </a>
 
-                    <% if(b.offerPercentage > 0){ %>
-
-                        <i class="fa-solid fa-indian-rupee-sign"></i>
-                        <%= b.offerPrice %>
-
-                        <span class="old-price">
-                            ₹ <%= b.price %>
-                        </span>
-
-                        <div class="offer">
-                            <%= b.offerPercentage %>% OFF
+                        <!-- Author -->
+                        <div class="product-author">
+                            by <%= b.author %>
                         </div>
 
-                    <% } else { %>
+                        <!-- Rating & F-Assured Badge -->
+                        <div class="rating-row">
+                            <span class="rating-badge">
+                                4.9 <i class="fa-solid fa-star"></i>
+                            </span>
+                            <span class="rating-reviews">4.9 Rating</span>
+                            <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/fa_627d43.png" alt="F-Assured" class="fassured-badge">
+                        </div>
 
-                        <i class="fa-solid fa-indian-rupee-sign"></i>
-                        <%= b.price %>
+                        <!-- Price Section -->
+                        <div class="price-row">
+                            <% if(b.offerPercentage > 0){ %>
+                                <span class="offer-price">₹<%= b.offerPrice %></span>
+                                <span class="original-price">₹<%= b.price %></span>
+                                <span class="discount-percentage"><%= b.offerPercentage %>% off</span>
+                            <% } else { %>
+                                <span class="offer-price">₹<%= b.price %></span>
+                            <% } %>
+                        </div>
 
-                    <% } %>
+                        <!-- Stock Status Row -->
+                        <div class="stock-status-row">
+                            <% if(b.stock > 0){ %>
+                                <span class="in-stock-tag">
+                                    <i class="fa-solid fa-circle-check"></i> In Stock (<%= b.stock %>)
+                                </span>
+                            <% } else { %>
+                                <span class="out-stock-tag">
+                                    <i class="fa-solid fa-circle-xmark"></i> Out Of Stock
+                                </span>
+                            <% } %>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="card-actions">
+                            <% if(b.stock > 0){ %>
+                                <a href="/add_cart/<%= b._id %>/Book" class="cart-btn-link">
+                                    <button class="cart-action-btn">
+                                        <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+                                    </button>
+                                </a>
+                            <% } else { %>
+                                <button class="out-of-stock-btn" disabled>
+                                    <i class="fa-solid fa-ban"></i> Out Of Stock
+                                </button>
+                            <% } %>
+                        </div>
+                    </div>
 
                 </div>
 
-                <% if(b.stock > 0){ %>
-
-                    <a href="/add_cart/<%= b._id %>/Book">
-                        <button class="cart-btn">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                            Add To Cart
-                        </button>
-                    </a>
-
-                <% } else { %>
-
-                    <button class="out-btn" disabled>
-                        <i class="fa-solid fa-ban"></i>
-                        Out Of Stock
-                    </button>
-
-                <% } %>
+                <% }) %>
 
             </div>
 
         </div>
 
-        <% }) %>
-
     </div>
 
-</div>
+    <!-- Flipkart-style Footer Section -->
+    
 
 </body>
 </html>
