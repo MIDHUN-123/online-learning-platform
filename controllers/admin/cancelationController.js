@@ -95,9 +95,12 @@ const approveReturn = async (req, res) => {
 
         order.returnStatus = 'approved';
         order.status = 'returned';
+        order.paymentStatus = 'cancel';
         await order.save();
+        
 
-        res.redirect('/admin/cancel-requests');
+res.redirect('/admin/cancel-requests');
+        
 
     } catch (err) {
         console.log(err);

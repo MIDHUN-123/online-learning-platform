@@ -7,7 +7,10 @@ const Offers=require('../../model/offerSchema');
 const PDFDocument=require('pdfkit');
 const loadAdminDashboard=async(req,res)=>{
     try{
-        const orders=await Order.find({paymentStatus:"Paid"});
+        const orders = await Order.find({
+    paymentStatus: "Paid",
+    returnStatus: { $ne: "approved" }
+});
         
         const totalRevenue = orders.reduce(
     (total, order) => {
@@ -31,21 +34,22 @@ const loadAdminDashboard=async(req,res)=>{
 
         const totaloffers=await Offers.countDocuments();
         //revenue analytics
-        const monthlyRevenue=await Order.aggregate([
-            {
-                $match:{
-                    paymentStatus:'Paid'
-                }
-            },
-            {
-            $group:{
-                _id:{$month:"$createdAt"},
-                revenue:{$sum:"$totalAmount"}
-            }
+        const monthlyRevenue = await Order.aggregate([
+    {
+        $match: {
+            paymentStatus: "Paid",
+            returnStatus: { $ne: "approved" }
         }
-        ]);
+    },
+    {
+        $group: {
+            _id: { $month: "$createdAt" },
+            revenue: { $sum: "$totalAmount" }
+        }
+    }
+]);
 
-        console.log(monthlyRevenue);
+        
         const monthLabels = [
   "Jan","Feb","Mar","Apr","May","Jun",
   "Jul","Aug","Sep","Oct","Nov","Dec"
